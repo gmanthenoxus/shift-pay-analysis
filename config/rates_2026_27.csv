@@ -1,0 +1,10 @@
+measure,value,unit,source
+national_living_wage,12.71,GBP per hour (21+),HMRC rates and thresholds 2026 to 2027
+personal_allowance,12570,GBP per year,HMRC rates and thresholds 2026 to 2027
+basic_rate_band,37700,GBP per year above allowance (England Wales NI),HMRC rates and thresholds 2026 to 2027
+basic_rate,0.20,share,HMRC rates and thresholds 2026 to 2027
+ni_primary_threshold,12570,GBP per year,HMRC rates and thresholds 2026 to 2027
+ni_main_rate,0.08,share,HMRC rates and thresholds 2026 to 2027
+ni_upper_earnings_limit,50270,GBP per year,HMRC rates and thresholds 2026 to 2027
+ni_upper_rate,0.02,share,HMRC rates and thresholds 2026 to 2027
+uc_taper,0.55,share of net earnings,UC taper regulations 2021 (SI 2021/1283). Confirm still current
