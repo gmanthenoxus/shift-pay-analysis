@@ -1,0 +1,7 @@
+job,soc_code,overtime_share_of_pay_pct,mean_overtime_hours,median_basic_hours,p75_basic_hours,p90_basic_hours,p90_basic_hours_over_37_5,overtime_uplift_per_hour
+Security guards,9231,3.0,1.1,40.0,45.0,55.2,17.7,0.07
+HGV drivers,8211,9.9,4.4,44.0,48.0,54.0,16.5,0.24
+Care workers,6135,5.0,2.4,37.9,44.0,52.0,14.5,-0.01
+Healthcare assistants,6131,3.2,1.4,37.5,37.5,44.0,6.5,0.0
+Warehouse operatives,9252,4.9,1.7,39.5,40.0,43.4,5.9,0.14
+All employees,ALL,1.8,0.8,37.5,39.9,41.0,3.5,0.07

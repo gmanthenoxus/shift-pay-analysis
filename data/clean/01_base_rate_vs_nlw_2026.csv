@@ -1,0 +1,6 @@
+job,soc_code,jobs_000s,median_hourly,median_above_nlw,median_above_nlw_pct,p10_hourly,p10_above_nlw
+Care workers,6135,399.0,13.98,1.27,10.0,12.77,0.06
+Warehouse operatives,9252,379.0,14.3,1.59,12.5,12.73,0.02
+Security guards,9231,95.0,15.25,2.54,20.0,12.95,0.24
+Healthcare assistants,6131,282.0,15.42,2.71,21.3,13.0,0.29
+HGV drivers,8211,215.0,16.93,4.22,33.2,14.0,1.29

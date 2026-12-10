@@ -30,6 +30,9 @@ pip install -r requirements.txt
 python scripts/download.py            # ONS Table 14, 2026 provisional -> data/raw/2026
 python scripts/ingest.py              # workbooks -> data/clean/ashe_t14_2026.csv
 python scripts/run_sql.py sql/01_base_rate_vs_nlw.sql
+python scripts/run_sql.py sql/02_overtime_vs_long_basic_hours.sql
+python scripts/run_sql.py sql/03_value_of_an_extra_hour.sql
+python scripts/charts.py              # -> charts/*.png
 ```
 
 ## Layout
@@ -48,8 +51,9 @@ python scripts/run_sql.py sql/01_base_rate_vs_nlw.sql
 
 - [x] Download and ingest
 - [x] Q1 query: base rate vs NLW
-- [ ] Q2 query: overtime share of weekly pay
-- [ ] Q3 query: net value of an extra hour
-- [ ] Charts and write-up
+- [x] Q2 query: overtime share of pay vs long basic hours
+- [x] Q3 query: net value of an extra hour, hours to match the UK median week
+- [x] Charts
+- [ ] Write-up
 
 Built by Moses Gana (Noxus).

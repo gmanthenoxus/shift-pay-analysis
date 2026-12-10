@@ -15,18 +15,20 @@ from pathlib import Path
 
 import pandas as pd
 
-# Table 14.<n>a file number -> measure name used in SQL
+# Measure title in the ONS file name -> measure name used in SQL.
+# Matched on the title, not the table number: ONS has swapped numbers between
+# releases (in 2026, 14.5a is gross hourly pay and 14.6a excludes overtime).
 MEASURES = {
-    1: "weekly_pay_gross",
-    2: "weekly_pay_excl_overtime",
-    3: "basic_pay_incl_other",
-    4: "overtime_pay",
-    5: "hourly_pay_excl_overtime",
-    6: "hourly_pay_gross",
-    7: "annual_pay_gross",
-    9: "paid_hours_total",
-    10: "paid_hours_basic",
-    11: "paid_hours_overtime",
+    "weekly pay - gross": "weekly_pay_gross",
+    "weekly pay - excluding overtime": "weekly_pay_excl_overtime",
+    "basic pay - including other pay": "basic_pay_incl_other",
+    "overtime pay": "overtime_pay",
+    "hourly pay - excluding overtime": "hourly_pay_excl_overtime",
+    "hourly pay - gross": "hourly_pay_gross",
+    "annual pay - gross": "annual_pay_gross",
+    "paid hours worked - total": "paid_hours_total",
+    "paid hours worked - basic": "paid_hours_basic",
+    "paid hours worked - overtime": "paid_hours_overtime",
 }
 SHEETS = {"All": "all", "Full-Time": "full_time", "Part-Time": "part_time"}
 MISSING = {"x", ":", "..", "", "-"}
@@ -67,7 +69,8 @@ def read_sheet(path: Path, sheet: str) -> pd.DataFrame:
     idx = {
         "description": col(lambda n: n == "description"),
         "soc_code": col(lambda n: n == "code"),
-        "n_jobs_thousands": col(lambda n: n.startswith("number of jobs")),
+        # ONS splits this header over three rows; the bottom cell is "(thousand)"
+        "n_jobs_thousands": col(lambda n: n.startswith("number of jobs") or n == "(thousand)"),
         "median": col(lambda n: n == "median"),
         "mean": col(lambda n: n == "mean"),
         "p10": col(lambda n: n == "10"),
@@ -80,12 +83,16 @@ def read_sheet(path: Path, sheet: str) -> pd.DataFrame:
 
     rows = []
     for _, r in body.iterrows():
-        code = str(r.iloc[idx["soc_code"]]).strip()
-        if not re.fullmatch(r"\d{1,4}", code):
-            continue  # skip notes, blank rows and the all-employees total
+        # ONS stores codes as text with a leading apostrophe, e.g. "'9231"
+        code = str(r.iloc[idx["soc_code"]]).strip().lstrip("'")
+        desc = str(r.iloc[idx["description"]]).strip() if idx["description"] is not None else ""
+        if desc.lower() == "all employees":
+            code = "ALL"  # the UK-wide row, used as the benchmark
+        elif not re.fullmatch(r"\d{1,4}", code):
+            continue  # skip notes and blank rows
         row = {
             "soc_code": code,
-            "soc_digits": len(code),
+            "soc_digits": 0 if code == "ALL" else len(code),
             "description": str(r.iloc[idx["description"]]).strip()
             if idx["description"] is not None
             else None,
@@ -105,10 +112,14 @@ def main() -> None:
 
     frames = []
     for path in files:
-        m = re.search(r"Table 14\.(\d+)a", path.name)
-        if not m or int(m.group(1)) not in MEASURES:
+        m = re.search(r"Table 14\.\d+a\s+(.+?)\s+\d{4}\.xlsx$", path.name)
+        if not m:
+            continue  # skips the 'b' files (CVs) and anything else
+        title = re.sub(r"\s+", " ", m.group(1)).strip().lower()
+        if title not in MEASURES:
+            print(f"  {path.name}: measure not used, skipped")
             continue
-        measure = MEASURES[int(m.group(1))]
+        measure = MEASURES[title]
         available = pd.ExcelFile(path).sheet_names
         for sheet, sheet_key in SHEETS.items():
             if sheet not in available:
@@ -123,6 +134,8 @@ def main() -> None:
 
     if not frames:
         sys.exit("Found workbooks but none matched 'Table 14.<n>a'. Check file names.")
+    if sum(len(f) for f in frames) == 0:
+        sys.exit("Read the workbooks but found 0 occupation rows. Check the Code column format.")
     out = pd.concat(frames, ignore_index=True)
     out_path = Path("data/clean") / f"ashe_t14_{year}.csv"
     out_path.parent.mkdir(parents=True, exist_ok=True)

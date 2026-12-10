@@ -1,0 +1,7 @@
+job,soc_code,median_annual_gross,hourly_gross,pence_kept_per_pound,net_per_extra_hour,pence_kept_on_uc,net_per_extra_hour_on_uc,median_weekly_hours,median_weekly_gross,extra_hours_to_match_uk_median,implied_weekly_hours
+Warehouse operatives,9252,29379.0,14.44,72.0,10.4,32.0,4.68,40.0,578.7,16.1,56.1
+Care workers,6135,28738.0,13.97,72.0,10.06,32.0,4.53,40.1,606.2,14.7,54.8
+Healthcare assistants,6131,30383.0,15.42,72.0,11.1,32.0,5.0,37.5,604.7,13.4,50.9
+Security guards,9231,35336.0,15.32,72.0,11.03,32.0,4.96,41.3,684.4,8.3,49.6
+All employees,ALL,40911.0,20.88,72.0,15.03,32.0,6.77,37.5,811.2,0.0,37.5
+HGV drivers,8211,41735.0,17.17,72.0,12.36,32.0,5.56,47.8,850.3,-2.3,45.5

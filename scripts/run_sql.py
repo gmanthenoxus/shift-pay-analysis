@@ -20,9 +20,12 @@ def main() -> None:
     year = sys.argv[2] if len(sys.argv) > 2 else "2026"
 
     con = duckdb.connect()
+    # Views can't take query parameters in DuckDB, so the path is inlined.
+    ashe_path = Path("data/clean") / f"ashe_t14_{year}.csv"
+    if not ashe_path.exists():
+        sys.exit(f"{ashe_path} not found. Run scripts/ingest.py first.")
     con.execute(
-        "CREATE VIEW ashe AS SELECT * FROM read_csv_auto(?, types={'soc_code': 'VARCHAR'})",
-        [f"data/clean/ashe_t14_{year}.csv"],
+        f"CREATE VIEW ashe AS SELECT * FROM read_csv_auto('{ashe_path.as_posix()}', types={{'soc_code': 'VARCHAR'}})"
     )
     con.execute(
         "CREATE VIEW jobs AS SELECT * FROM read_csv_auto('config/jobs.csv', types={'soc_code': 'VARCHAR'})"
